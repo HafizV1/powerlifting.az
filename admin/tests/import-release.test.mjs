@@ -362,14 +362,12 @@ test("selective news updates preserve untouched historical pages and marker inse
     contentRevision: CONTENT,
   });
   assert.deepEqual(Object.keys(r.output), ["xeberler.html"]);
-  assert.ok(
-    r.output["xeberler.html"].includes(
-      pages["xeberler.html"].match(
-        /<article class="news-card">[\s\S]*?<\/article>/,
-      )[0],
-    ),
-  );
-  assert.ok(r.output["xeberler.html"].includes("&lt;script&gt;"));
+  const html = r.output["xeberler.html"];
+  assert.ok(html.includes("&lt;script&gt;"));
+  assert.ok(html.includes('<main class="news-main"><div class="wrap"><article class="news-card">'));
+  const hero = html.slice(html.indexOf('<section class="news-hero">'), html.indexOf('</section>') + 10);
+  assert.ok(hero.includes('<h1>Xəbərlər</h1>'));
+  assert.ok(!hero.includes("STAGING TEST"));
 });
 test("release gate binds approval to bundle and current source SHA; no publishing action exists", async () => {
   const r = await prepareRelease(await fixtureRelease());

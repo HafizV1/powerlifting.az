@@ -3,8 +3,14 @@ export const SPORTS=['Pauerliftinq','Benç-press'];
 export class Problem extends Error { constructor(status,message){super(message);this.status=status;} }
 export const fail=(message,status=400)=>{throw new Problem(status,message);};
 export function cleanId(id){if(!/^[a-z0-9-]{1,80}$/.test(id))fail('Məlumat identifikatoru etibarsızdır.');return id;}
+export function normalizeTallyRegistrationUrl(value){
+ if(value==='')return '';
+ let url;try{url=new URL(value);}catch{fail('Tally.so qeydiyyat keçidi düzgün deyil.');}
+ if(url.protocol!=='https:'||url.hostname!=='tally.so'||url.port||url.username||url.password||url.search||url.hash||!/^\/r\/[A-Za-z0-9_-]+$/.test(url.pathname))fail('Yalnız təhlükəsiz Tally.so/r qeydiyyat keçidinə icazə verilir.');
+ return url.href;
+}
 const fields={
- news:['title','summary','body','date','dateText','image','status','eventName','eventDate','eventVenue','sourceUrl'],
+ news:['title','summary','body','date','dateText','image','status','eventName','eventDate','eventVenue','registrationUrl','sourceUrl'],
  competitions:['name','startDate','endDate','dateText','venue','description','sports','image','status','sourceUrl','badge'],
  protocols:['title','competitionId','sport','description','status'],
  albums:['title','competitionId','description','status'],
@@ -31,6 +37,7 @@ export function validate(kind,input,old={},collections={}) {
  if(kind!=='records'&&(!output[title]||output[title].length>250))fail('Başlıq tələb olunur (ən çox 250 simvol).');
  for(const name of ['date','startDate','endDate'])if(name in output)date(output[name]);
  if(kind==='news'&&!output.body)fail('Xəbərin mətnini daxil edin.');
+ if(kind==='news'&&'registrationUrl'in input)output.registrationUrl=normalizeTallyRegistrationUrl(output.registrationUrl);
  if(kind==='competitions'){
   if(!output.startDate||!output.endDate)fail('Başlama və bitmə tarixlərini daxil edin.');
   if(old.startDate&&(output.startDate!==old.startDate||output.endDate!==old.endDate)&&output.dateText===old.dateText)output.dateText='';

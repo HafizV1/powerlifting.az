@@ -1,5 +1,6 @@
 import {assertGalleryOwnership,galleryPath} from './gallery-ownership.mjs';
 import {galleryViewer} from './gallery-viewer.mjs';
+import {normalizeTallyRegistrationUrl} from './validation.mjs';
 // Explicit review/export adapter. Never writes the repository or deploys anything.
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const published=items=>items.filter(x=>x.status==='published');
@@ -9,7 +10,7 @@ const docs=items=>items.filter(x=>x.file).map(x=>`<p><a href="${esc(x.file.path)
 function replaceMain(source,html){if(!/<main\b[^>]*>[\s\S]*?<\/main>/.test(source))throw new Error('Source main not found');return source.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>html);}
 export function renderV1(base,collections){
  const outputs={};
- const news=published(collections.news).map(x=>`<article class="news-card">${x.image?`<div class="news-image"><img src="${esc(x.image)}" alt="${esc(x.title)}"></div>`:''}<div class="news-copy"><div class="news-date">${esc(x.dateText||x.date)}</div><h2>${esc(x.title)}</h2>${x.summary?'<p>'+esc(x.summary)+'</p>':''}${paragraphs(x.body)}${x.eventName||x.eventDate||x.eventVenue?`<div class="event-meta">${[['Yarış',x.eventName],['Tarix',x.eventDate],['Yer',x.eventVenue]].filter(([,v])=>v).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</div>`:''}</div></article>`).join('');
+ const news=published(collections.news).map(x=>`<article class="news-card">${x.image?`<div class="news-image"><img src="${esc(x.image)}" alt="${esc(x.title)}"></div>`:''}<div class="news-copy"><div class="news-date">${esc(x.dateText||x.date)}</div><h2>${esc(x.title)}</h2>${x.summary?'<p>'+esc(x.summary)+'</p>':''}${paragraphs(x.body)}${x.registrationUrl?`<p><a class="fed-btn" href="${esc(normalizeTallyRegistrationUrl(x.registrationUrl))}" target="_blank" rel="noopener noreferrer">Qeydiyyatdan keç</a></p>`:''}${x.eventName||x.eventDate||x.eventVenue?`<div class="event-meta">${[['Yarış',x.eventName],['Tarix',x.eventDate],['Yer',x.eventVenue]].filter(([,v])=>v).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</div>`:''}</div></article>`).join('');
  outputs['xeberler.html']=replaceMain(base['xeberler.html'],`<main class="news-main"><div class="wrap">${news}</div></main>`);
  const competitions=published(collections.competitions).map(x=>`<article class="race-card">${x.image?`<div class="race-poster"><img src="${esc(x.image)}" alt="${esc(x.name)}"></div>`:''}<div class="race-info"><div class="race-top"><h3>${esc(x.name)}</h3>${x.badge?`<span class="badge">${esc(x.badge)}</span>`:''}</div><div class="rmeta"><span>▣ ${esc(date(x))}</span>${x.venue?'<span>● '+esc(x.venue)+'</span>':''}<span>🏆 ${x.sports.map(esc).join(' · ')}</span></div><div class="race-actions"><a class="primary" href="neticeler.html">Nəticələr və protokollar →</a><a class="secondary" href="${esc(x.sourceUrl||'yaris-'+x.id+'.html')}">Yarış haqqında</a></div></div></article>`).join('');
  const toolbar=base['yarislar.html'].match(/<div class="race-toolbar">[\s\S]*?<\/div><\/div>/)?.[0]||'';
