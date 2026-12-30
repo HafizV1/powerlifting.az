@@ -58,7 +58,7 @@ function renderList(){
  }));
 }
 const configs={
- news:[['title','Başlıq','text',true],['summary','Qısa məzmun','textarea'],['body','Xəbərin mətni','textarea',true],['date','Tarix (məlumdursa)','date'],['dateText','Tarixin görünən yazısı','text'],['eventName','Əlaqəli yarışın adı','text'],['eventDate','Yarışın tarixi','text'],['eventVenue','Yarışın məkanı','text']],
+ news:[['title','Başlıq','text',true],['summary','Qısa məzmun','textarea'],['body','Xəbərin mətni','textarea',true],['registrationUrl','Qeydiyyat keçidi (Tally.so)','url'],['date','Tarix (məlumdursa)','date'],['dateText','Tarixin görünən yazısı','text'],['eventName','Əlaqəli yarışın adı','text'],['eventDate','Yarışın tarixi','text'],['eventVenue','Yarışın məkanı','text']],
  competitions:[['name','Yarışın adı','text',true],['startDate','Başlama tarixi','date',true],['endDate','Bitmə tarixi','date',true],['dateText','Tarixin görünən yazısı (istəyə bağlı)','text'],['venue','Məkan','text'],['description','Təsvir','textarea'],['sports','İdman növləri','sports'],['badge','Yarışın görünən status yazısı','text']],
  protocols:[['title','Protokolun adı','text',true],['competitionId','Yarış','competition',true],['sport','İdman növü','sport',true],['description','Təsvir','textarea']],
  albums:[['title','Albomun adı','text',true],['competitionId','Yarış','competition',true],['description','Təsvir','textarea']],
@@ -141,6 +141,7 @@ function preview(item){
  const body=$('#preview-body');body.replaceChildren();
  const heading=document.createElement('h3');heading.textContent=title(item);body.append(heading);
  const detail=document.createElement('p');detail.textContent=item.body||item.description||summary(item);body.append(detail);
+ if(item.registrationUrl){const registration=document.createElement('a');registration.href=item.registrationUrl;registration.textContent='Qeydiyyatdan keç';registration.target='_blank';registration.rel='noopener noreferrer';body.append(registration);}
  for(const path of [item.image,...(item.photos||[]).map(x=>x.path)].filter(Boolean)){const img=document.createElement('img');img.src=assetUrl(path);img.alt=item.title||item.name||'';body.append(img);}
  if(item.file){const a=document.createElement('a');a.href=assetUrl(item.file.path);a.textContent=item.file.name;a.target='_blank';a.rel='noopener noreferrer';body.append(a);}
  $('#preview').showModal();

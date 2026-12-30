@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sourceRevision": "5a469ec877e30175aa81f351156911ff6186b897",
+  "contentRevision": "d3e67bf81e9dd6214dcc566d6b62b5321baa8d0c",
+  "changedKinds": [
+    "news"
+  ],
+  "files": [
+    {
+      "path": "xeberler.html",
+      "before": "a66f1e0e622b8fe835c44de0168f777bca75ff6f581c171c516ced63de363ff6",
+      "after": "95a9b251e00ac1fb3a4be460a2aa5fb61323ae72b0393b11d31c631866290a2b"
+    }
+  ],
+  "imports": [],
+  "athletesBefore": 208,
+  "athletesAfter": 208,
+  "resultsBefore": 351,
+  "resultsAfter": 351,
+  "publicPublishing": false,
+  "bundleHash": "952bc06f56ebb92d0fe976625d4b739d407d5c0e5fa91ab0471f9cdb6d05501c"
+}
