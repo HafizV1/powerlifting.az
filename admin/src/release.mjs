@@ -107,7 +107,7 @@ export async function prepareRelease({
       previous.news,
       collections.news,
       "title",
-      '<main class="news-main"><div class="wrap">',
+      '<div class="wrap">',
     );
     // Public news removal must also remove its matching homepage teaser.
     // Preserve the rest of the approved homepage byte-for-byte.
