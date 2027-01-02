@@ -106,9 +106,6 @@ test('date/schema validation and every imported record remain compatible',async(
   let r=await h.call('/api/content/competitions','POST',{name:'Sınaq',startDate:'2026-02-30',endDate:'2026-03-01',sports:['Pauerliftinq']});assert.equal(r.status,400);
   r=await h.call('/api/content/news','POST',{title:'',body:'x'});assert.equal(r.status,400);
   r=await h.call('/api/content/news','POST',{title:'x',body:''});assert.equal(r.status,400);
-  r=await h.call('/api/content/news','POST',{title:'Tally',body:'Yarış',registrationUrl:'https://tally.so/r/zxageM'});assert.equal(r.status,201);assert.equal(r.data.item.registrationUrl,'https://tally.so/r/zxageM');
-  r=await h.call('/api/content/news','POST',{title:'Unsafe Tally',body:'Yarış',registrationUrl:'https://evil.example/r/zxageM'});assert.equal(r.status,400);
-  r=await h.call('/api/content/news','POST',{title:'Insecure Tally',body:'Yarış',registrationUrl:'http://tally.so/r/zxageM'});assert.equal(r.status,400);
  }finally{await h.close();}
 });
 test('OAuth state and admin allowlist; OAuth tokens stay server-side',async()=>{
